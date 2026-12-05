@@ -1,5 +1,10 @@
-{
-    "event_id" : "BUSE025", 
-    "target_ids": [],
-    "novelty_ids" : []
-}
+[
+    {
+        "target_ids": ["BUSE025TGT001","BUSE025TGT002"],
+        "novelty_ids" : [1,0]
+    },
+    {
+        "target_ids": ["BUSE026TGT001","BUSE026TGT002"],
+        "novelty_ids" : [1,0]
+    }
+]
