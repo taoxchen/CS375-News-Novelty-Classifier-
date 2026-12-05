@@ -1,10 +1,10 @@
 [
     {
         "target_ids": ["BUSE025TGT001","BUSE025TGT002"],
-        "novelty_ids" : [1,0]
+        "novelty" : [1,0]
     },
     {
         "target_ids": ["BUSE026TGT001","BUSE026TGT002"],
-        "novelty_ids" : [1,0]
+        "novelty" : [1,0]
     }
 ]
