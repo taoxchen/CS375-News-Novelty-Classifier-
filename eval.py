@@ -14,6 +14,8 @@ def evaluate(preds):
         preds = json.load(file)
 
     df = pd.DataFrame(preds)
+
+    df = df.rename(columns={"novelty_ids":"novelty"})
     df = df.explode(["target_ids", "novelty"], ignore_index=True).rename(columns={"novelty":"preds"})
 
     #load in tap dataset ground truth
@@ -27,8 +29,12 @@ def evaluate(preds):
 
 
     merged = pd.merge(df2, df, on="target_ids", how="left")
-    eval_df = merged[((merged["split"] == split) & (merged["preds"].notna()))].copy()
-    eval_df = eval_df.drop(columns=["event_id", "split"])
+    eval_df = merged[(merged["preds"].notna())].copy()
+    #eval_df = merged[((merged["split"] == split) & (merged["preds"].notna()))].copy()
+
+    eval_df = eval_df.drop(columns=["event_id"])
+    #eval_df = eval_df.drop(columns=["event_id", "split"])
+
 
     eval_df["correct"] = (eval_df["novelty"] == eval_df["preds"]).astype(int)
 

@@ -27,7 +27,7 @@ from tqdm import tqdm
 
 
 
-model_name = "./deberta-v3-base-local"
+model_name = "microsoft/deberta-v3-base"
 tokenizer = AutoTokenizer.from_pretrained(model_name)     #loading tokenizer; converts raw text to numbers
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -125,14 +125,13 @@ def build_features(path):
     X = []
     Y = []
 
-    #
     for ev in events: 
         event_id = ev["event_id"]
         context_vec = context[event_id]
 
         for target_vec, novelty in zip(targets[event_id], ev["novelty"]):   #loops through target_vec and novelty for X and Y
             combined_vec = torch.cat((context_vec, target_vec))             #combining target and context vectors
-            X.append(combined_vec.numpy())
+            X.append(target_vec.numpy())
             Y.append(novelty)
 
     return X, Y
@@ -148,8 +147,7 @@ def result(events, target_embeds, results):
         end = start + len(target_embeds[event_id])      # number of targets in this event
 
         event_obj = {
-            "event_id" : event_id, 
-            "target_ids": list(range(end - start)),     # position of the targets within the event
+            "target_ids": [f"{event_id}TGT{i:03d}" for i in range(end - start)],     # position of the targets within the event
             "novelty_ids" : results[start:end].tolist()  # novelty for each target
         }  
         result.append(event_obj)
