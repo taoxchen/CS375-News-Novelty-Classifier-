@@ -131,7 +131,7 @@ def build_features(path):
 
         for target_vec, novelty in zip(targets[event_id], ev["novelty"]):   #loops through target_vec and novelty for X and Y
             combined_vec = torch.cat((context_vec, target_vec))             #combining target and context vectors
-            X.append(target_vec.numpy())
+            X.append(combined_vec.numpy())
             Y.append(novelty)
 
     return X, Y
