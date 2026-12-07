@@ -4,6 +4,7 @@ import json
 import pandas as pd
 from evaluate import evaluate_scores
 from tqdm import tqdm
+from transformers.pipelines.pt_utils import KeyDataset
 
 # ID = "Qwen/Qwen3.8-27B"
 ID = "Qwen/Qwen3-1.7B"
@@ -47,11 +48,7 @@ config = GenerationConfig(
 
 pipe = pipeline("text-generation", model=model, tokenizer=tokenizer)
 
-
-
-#takes list of sources, same format as the json, and a target string
-def classify(model, sources, target):
-
+def create_prompt(sources, target):
     source_in = ""
     for source in sources:
         source_in += source
@@ -62,19 +59,14 @@ def classify(model, sources, target):
         {"role" : "user", "content" : f"Sources {source_in}. Target: {target}"}
     ]
 
-    
     prompt = tokenizer.apply_chat_template(
         messages,
         tokenize=False,
         add_generation_prompt=True,
         enable_thinking=False, #just injects a closed thinking block
     )
-    
-    #config recommened by qwen non thinking per: https://huggingface.co/Qwen/Qwen3.8-27B
 
-    output = pipe(prompt, return_full_text=False, generation_config=config)
-    return output[0]['generated_text']
-
+    return prompt
 
 
 
@@ -90,16 +82,17 @@ def classify_split(model, split, dataset_path):
         df2 = df2[df2["split"] == split].copy()
 
 
+        prompts = []
         target_ids = []
-        novelty = []
-        for _, row in tqdm(df2.head(100).iterrows()):
-            novelty.append(classify(model, row["context"], row["target"]))
+        for _, row in df2.head(100).iterrows():
+            prompts.append(create_prompt( row["context"], row["target"]))
             target_ids.append(row["target_ids"])
-
+        
+        outputs = pipe(prompts, return_full_text=False, generation_config=config)
+        novelty = [out[0]["generated_text"] for out in outputs]
         mapped = [1 if s == "novel" else 0 for s in novelty]
 
         return {"target_ids":target_ids, "novelty":mapped}
-
 
 
 output = classify_split(ID, "test", "dataset.json")
