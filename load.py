@@ -1,3 +1,5 @@
+# Melanie
+
 # want to split things by events - test if articles within each event are novel
 # use json file like we did for the RAG chatbot
 
@@ -103,13 +105,6 @@ for obj in dataset_objects:
         obj["split"] = "dev"
     else:
         obj["split"] = "test"
-
-with open("dataset.json", "w", encoding = "utf-8") as out:
-    json.dump(dataset_objects, out, indent=4, ensure_ascii=False)
-
-
-
-
 
 
 

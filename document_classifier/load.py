@@ -107,7 +107,6 @@ for obj in dataset_objects:
 with open("dataset.json", "w", encoding = "utf-8") as out:
     json.dump(dataset_objects, out, indent=4, ensure_ascii=False)
 
-
 #for training data 
 with open("train_dataset.json", "w", encoding="utf-8") as out:
     json.dump([o for o in dataset_objects if o["split"] == "train"], out, indent=4, ensure_ascii=False)
