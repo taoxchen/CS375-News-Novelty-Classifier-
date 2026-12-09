@@ -35,7 +35,7 @@ def create_prompt(tokenizer, sources, target, system_prompt):
     return prompt
 
 def remove_thinking(text):
-    parts = text.split("</think>")
+    parts = text.split("</think>").lower()
     return parts[-1].strip()
 
 
@@ -58,9 +58,9 @@ def classify_split(llm, tokenizer, params, split, dataset_path, system_prompt):
 
     outputs = llm.generate(prompts, params)
     novelty = [out.outputs[0].text for out in outputs]
-    print(novelty)
+    top3 = [[(lp.decoded_token, lp.logprob)for lp in out.outputs[0].logprobs[0].values()] for out in outputs]
     mapped = [1 if remove_thinking(s) == "novel" else 0 for s in novelty]
-    return {"target_ids": target_ids, "novelty": mapped}
+    return {"target_ids": target_ids, "novelty": mapped, "top3" : top3}
 
 
 if __name__ == "__main__":
@@ -83,6 +83,7 @@ if __name__ == "__main__":
     params = SamplingParams(
         temperature=0, 
         max_tokens=10, 
+        logprobs=20
     )
     
 
@@ -92,6 +93,6 @@ if __name__ == "__main__":
             with open(f"outputs/prompt_{prompt_id}_9B.json", "w") as f:
                 json.dump(output, f)
         
-            scores = evaluate_scores(f"outputs/prompt_{prompt_id}_4B.json")
+            scores = evaluate_scores(f"outputs/prompt_{prompt_id}_9B.json")
             results.write(f"prompt: {prompt_id} \n {scores}")
     
