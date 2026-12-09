@@ -1,6 +1,6 @@
 ''' Melanie
     Split articles (context and target) into paragraphs and sentences
-    Then save them to score and compare using cosine similarity
+    Then save them to later score and compare using cosine similarity (score.py)
 '''
 
 import json
@@ -65,7 +65,7 @@ def main():
 
         output_objects.append(event_obj)
 
-    with open("segments.json", "w", encoding = "utf-8") as out:
+    with open("paragraph_embeddings/segments.json", "w", encoding = "utf-8") as out:
         json.dump(output_objects, out, indent=4, ensure_ascii=False)
 
 if __name__ == "__main__":

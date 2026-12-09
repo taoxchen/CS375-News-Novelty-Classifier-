@@ -1,0 +1,14 @@
+min: threshold 0.08 | train acc 0.650 | dev acc 0.608
+max: threshold 0.14 | train acc 0.678 | dev acc 0.681
+mean: threshold 0.11 | train acc 0.733 | dev acc 0.705
+
+best:  mean  with threshold  0.11 , accuracy  0.7325933400605449
+
+              precision    recall  f1-score   support
+
+   not novel       0.71      0.77      0.74       683
+       novel       0.69      0.62      0.66       563
+
+    accuracy                           0.71      1246
+   macro avg       0.70      0.70      0.70      1246
+weighted avg       0.70      0.71      0.70      1246
