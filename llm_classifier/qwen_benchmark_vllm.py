@@ -2,11 +2,11 @@ import json
 import pandas as pd
 from transformers import AutoTokenizer
 from vllm import LLM, SamplingParams
-from vllm.config import ReasoningConfig
-from prompt_variants_3 import PROMPTS
+from prompts_presentation import PROMPTS
 import sys
-sys.path.insert(0, "..")
+sys.path.insert(0, "..") #ai helped fixed path issues
 from evaluate import evaluate_scores
+import math
 
 #run on better node: srun -p gpmoo-a --gres=gpu:1 --pty bash
 
@@ -38,6 +38,18 @@ def remove_thinking(text):
     parts = text.split("</think>")
     return parts[-1].strip().lower()
 
+def calc_prob(tokens):
+    (t0, lp0) = tokens[0]
+    (t1, lp1) = tokens[1]
+    t0 = t0.strip().lower()
+    t1 = t1.strip().lower()
+    if not (t0.startswith(("nov", "non")) and t1.startswith(("nov", "non"))):
+        return 0.0
+    p0, p1 = math.exp(lp0), math.exp(lp1) #softmax!
+    prob_novel =  (p0 if t0.startswith("nov") else p1) / (p0 + p1)
+    return prob_novel
+ 
+
 
 def classify_split(llm, tokenizer, params, split, dataset_path, system_prompt):
     with open(dataset_path, "r") as ds_file:
@@ -58,9 +70,10 @@ def classify_split(llm, tokenizer, params, split, dataset_path, system_prompt):
 
     outputs = llm.generate(prompts, params)
     novelty = [out.outputs[0].text for out in outputs]
-    top3 = [[(lp.decoded_token, lp.logprob)for lp in out.outputs[0].logprobs[0].values()] for out in outputs]
+    top2 = [[(lp.decoded_token, lp.logprob)for lp in out.outputs[0].logprobs[0].values()] for out in outputs]
+    scores  = [calc_prob(x) for x in top2]
     mapped = [1 if remove_thinking(s) == "novel" else 0 for s in novelty]
-    return {"target_ids": target_ids, "novelty": mapped, "top3" : top3}
+    return {"target_ids": target_ids, "novelty": mapped, "top2" : top2, "scores": scores}
 
 
 if __name__ == "__main__":
@@ -83,7 +96,7 @@ if __name__ == "__main__":
     params = SamplingParams(
         temperature=0, 
         max_tokens=10, 
-        logprobs=20
+        logprobs=2
     )
     
 
