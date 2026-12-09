@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
 import pandas as pd
-from sklearn.metrics import classification_report
 import sys
+from sklearn.metrics import classification_report, roc_auc_score
 
-split = "dev"
+
 
 #chris 
 #prints out basic stats for given prediction 
@@ -32,14 +32,22 @@ def evaluate_scores(preds):
 
     merged = pd.merge(df2, df, on="target_ids", how="left")
     eval_df = merged[(merged["preds"].notna())].copy()
-    eval_df = merged[((merged["split"] == split) & (merged["preds"].notna()))].copy()
-
     eval_df = eval_df.drop(columns=["event_id", "split"])
-
 
     eval_df["correct"] = (eval_df["novelty"] == eval_df["preds"]).astype(int)
 
-    return (classification_report(eval_df["novelty"].astype(int), eval_df["preds"].astype(int), target_names=['not novel', 'novel']))
+    report = (classification_report(eval_df["novelty"].astype(int), eval_df["preds"].astype(int), target_names=['not novel', 'novel']))
+
+    if "scores" in eval_df.columns:
+        auc = roc_auc_score(
+            eval_df["novelty"],
+            eval_df["scores"],
+        )
+        return f"report: {report}\n auc: {auc}"
+
+    return f"report: {report}" 
+
+
 
 
 if __name__ == "__main__":
