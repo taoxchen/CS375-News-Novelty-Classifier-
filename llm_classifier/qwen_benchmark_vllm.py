@@ -3,7 +3,7 @@ import pandas as pd
 from transformers import AutoTokenizer
 from vllm import LLM, SamplingParams
 from vllm.config import ReasoningConfig
-from prompt_variants_2 import PROMPTS
+from prompt_variants_3 import PROMPTS
 import sys
 sys.path.insert(0, "..")
 from evaluate import evaluate_scores
@@ -35,8 +35,8 @@ def create_prompt(tokenizer, sources, target, system_prompt):
     return prompt
 
 def remove_thinking(text):
-    parts = text.split("</think>").lower()
-    return parts[-1].strip()
+    parts = text.split("</think>")
+    return parts[-1].strip().lower()
 
 
 def classify_split(llm, tokenizer, params, split, dataset_path, system_prompt):
