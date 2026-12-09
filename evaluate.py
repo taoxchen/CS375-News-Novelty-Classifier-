@@ -4,7 +4,7 @@ import pandas as pd
 from sklearn.metrics import classification_report
 import sys
 
-split = "test"
+split = "dev"
 
 #chris 
 #prints out basic stats for given prediction 
@@ -21,7 +21,7 @@ def evaluate_scores(preds):
     df = df.explode(["target_ids", "novelty"], ignore_index=True).rename(columns={"novelty":"preds"})
 
     #load in tap dataset ground truth
-    with open("dataset.json", "r") as ds_file:
+    with open("/shared/cp15/CS375-News-Novelty-Classifier/dataset.json", "r") as ds_file:
         dataset = json.load(ds_file)
 
     df2 = pd.DataFrame(dataset).drop(columns={"topic", "title", "context", "targets"})
@@ -39,12 +39,12 @@ def evaluate_scores(preds):
 
     eval_df["correct"] = (eval_df["novelty"] == eval_df["preds"]).astype(int)
 
-    print(classification_report(eval_df["novelty"].astype(int), eval_df["preds"].astype(int), target_names=['not novel', 'novel']))
+    return (classification_report(eval_df["novelty"].astype(int), eval_df["preds"].astype(int), target_names=['not novel', 'novel']))
 
 
-
-try:
-    evaluate_scores(sys.argv[1])
-except Exception as e:
-    print("usage: python eval.py <path to predictions.json>")
-    print(e)
+if __name__ == "__main__":
+    try:
+        print(evaluate_scores(sys.argv[1]))
+    except Exception as e:
+        print("usage: python eval.py <path to predictions.json>")
+        print(e)

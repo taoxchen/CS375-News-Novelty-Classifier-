@@ -1,0 +1,126 @@
+prompt: R01_signals_mainpoint 
+               precision    recall  f1-score   support
+
+   not novel       0.99      0.14      0.25       683
+       novel       0.49      1.00      0.66       563
+
+    accuracy                           0.53      1246
+   macro avg       0.74      0.57      0.45      1246
+weighted avg       0.76      0.53      0.43      1246
+prompt: R02_signals_recap_ok 
+               precision    recall  f1-score   support
+
+   not novel       0.96      0.47      0.63       683
+       novel       0.60      0.98      0.74       563
+
+    accuracy                           0.70      1246
+   macro avg       0.78      0.72      0.69      1246
+weighted avg       0.80      0.70      0.68      1246
+prompt: R03_signals_real4 
+               precision    recall  f1-score   support
+
+   not novel       0.95      0.48      0.64       683
+       novel       0.61      0.97      0.75       563
+
+    accuracy                           0.70      1246
+   macro avg       0.78      0.73      0.69      1246
+weighted avg       0.79      0.70      0.69      1246
+prompt: R04_real4 
+               precision    recall  f1-score   support
+
+   not novel       0.81      0.82      0.81       683
+       novel       0.78      0.77      0.77       563
+
+    accuracy                           0.80      1246
+   macro avg       0.79      0.79      0.79      1246
+weighted avg       0.80      0.80      0.80      1246
+prompt: R05_signals_guard_real4 
+               precision    recall  f1-score   support
+
+   not novel       0.89      0.66      0.76       683
+       novel       0.69      0.90      0.78       563
+
+    accuracy                           0.77      1246
+   macro avg       0.79      0.78      0.77      1246
+weighted avg       0.80      0.77      0.77      1246
+prompt: R06_signals_guard 
+               precision    recall  f1-score   support
+
+   not novel       0.91      0.63      0.75       683
+       novel       0.67      0.92      0.78       563
+
+    accuracy                           0.76      1246
+   macro avg       0.79      0.78      0.76      1246
+weighted avg       0.80      0.76      0.76      1246
+prompt: R07_signals_guard_xiaomi 
+               precision    recall  f1-score   support
+
+   not novel       0.95      0.55      0.70       683
+       novel       0.64      0.97      0.77       563
+
+    accuracy                           0.74      1246
+   macro avg       0.80      0.76      0.73      1246
+weighted avg       0.81      0.74      0.73      1246
+prompt: R08_rules_synth4 
+               precision    recall  f1-score   support
+
+   not novel       0.70      0.94      0.80       683
+       novel       0.88      0.50      0.64       563
+
+    accuracy                           0.75      1246
+   macro avg       0.79      0.72      0.72      1246
+weighted avg       0.78      0.75      0.73      1246
+prompt: R09_temporal_real4 
+               precision    recall  f1-score   support
+
+   not novel       0.77      0.88      0.82       683
+       novel       0.82      0.68      0.74       563
+
+    accuracy                           0.79      1246
+   macro avg       0.80      0.78      0.78      1246
+weighted avg       0.79      0.79      0.79      1246
+prompt: R10_guidelines_plus_signals 
+               precision    recall  f1-score   support
+
+   not novel       0.89      0.61      0.72       683
+       novel       0.66      0.91      0.76       563
+
+    accuracy                           0.75      1246
+   macro avg       0.78      0.76      0.74      1246
+weighted avg       0.79      0.75      0.74      1246
+prompt: R11_signals_order_swapped 
+               precision    recall  f1-score   support
+
+   not novel       0.91      0.62      0.74       683
+       novel       0.67      0.93      0.78       563
+
+    accuracy                           0.76      1246
+   macro avg       0.79      0.77      0.76      1246
+weighted avg       0.80      0.76      0.76      1246
+prompt: R12_rules_novel_first 
+               precision    recall  f1-score   support
+
+   not novel       0.89      0.58      0.70       683
+       novel       0.64      0.91      0.75       563
+
+    accuracy                           0.73      1246
+   macro avg       0.76      0.74      0.72      1246
+weighted avg       0.77      0.73      0.72      1246
+prompt: R13_editor_duplicate 
+               precision    recall  f1-score   support
+
+   not novel       0.72      0.85      0.78       683
+       novel       0.77      0.60      0.67       563
+
+    accuracy                           0.74      1246
+   macro avg       0.74      0.72      0.73      1246
+weighted avg       0.74      0.74      0.73      1246
+prompt: R14_temporal_signals 
+               precision    recall  f1-score   support
+
+   not novel       0.94      0.48      0.64       683
+       novel       0.60      0.96      0.74       563
+
+    accuracy                           0.70      1246
+   macro avg       0.77      0.72      0.69      1246
+weighted avg       0.79      0.70      0.68      1246

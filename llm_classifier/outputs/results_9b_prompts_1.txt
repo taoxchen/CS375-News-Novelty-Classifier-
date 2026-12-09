@@ -1,0 +1,162 @@
+prompt: P00_control 
+               precision    recall  f1-score   support
+
+   not novel       0.60      1.00      0.75       683
+       novel       0.97      0.19      0.32       563
+
+    accuracy                           0.63      1246
+   macro avg       0.79      0.59      0.53      1246
+weighted avg       0.77      0.63      0.55      1246
+prompt: P01_no_rule3 
+               precision    recall  f1-score   support
+
+   not novel       0.61      0.99      0.76       683
+       novel       0.96      0.23      0.37       563
+
+    accuracy                           0.65      1246
+   macro avg       0.78      0.61      0.56      1246
+weighted avg       0.77      0.65      0.58      1246
+prompt: P02_soft_rule2 
+               precision    recall  f1-score   support
+
+   not novel       0.65      0.96      0.77       683
+       novel       0.89      0.36      0.51       563
+
+    accuracy                           0.69      1246
+   macro avg       0.77      0.66      0.64      1246
+weighted avg       0.76      0.69      0.66      1246
+prompt: P03_ignore_background 
+               precision    recall  f1-score   support
+
+   not novel       0.62      0.98      0.76       683
+       novel       0.90      0.26      0.41       563
+
+    accuracy                           0.65      1246
+   macro avg       0.76      0.62      0.58      1246
+weighted avg       0.74      0.65      0.60      1246
+prompt: P04_base_rate 
+               precision    recall  f1-score   support
+
+   not novel       0.62      0.98      0.76       683
+       novel       0.91      0.28      0.42       563
+
+    accuracy                           0.66      1246
+   macro avg       0.76      0.63      0.59      1246
+weighted avg       0.75      0.66      0.61      1246
+prompt: P05_reader_question 
+               precision    recall  f1-score   support
+
+   not novel       0.56      0.98      0.71       683
+       novel       0.72      0.06      0.11       563
+
+    accuracy                           0.57      1246
+   macro avg       0.64      0.52      0.41      1246
+weighted avg       0.63      0.57      0.44      1246
+prompt: P06_temporal 
+               precision    recall  f1-score   support
+
+   not novel       0.62      0.96      0.76       683
+       novel       0.86      0.29      0.44       563
+
+    accuracy                           0.66      1246
+   macro avg       0.74      0.63      0.60      1246
+weighted avg       0.73      0.66      0.61      1246
+prompt: P07_novel_signals 
+               precision    recall  f1-score   support
+
+   not novel       0.79      0.86      0.82       683
+       novel       0.81      0.72      0.76       563
+
+    accuracy                           0.79      1246
+   macro avg       0.80      0.79      0.79      1246
+weighted avg       0.80      0.79      0.79      1246
+prompt: P08_narrow_nonnovel 
+               precision    recall  f1-score   support
+
+   not novel       0.70      0.93      0.80       683
+       novel       0.86      0.51      0.64       563
+
+    accuracy                           0.74      1246
+   macro avg       0.78      0.72      0.72      1246
+weighted avg       0.77      0.74      0.73      1246
+prompt: P09_narrow_novel 
+               precision    recall  f1-score   support
+
+   not novel       0.58      1.00      0.73       683
+       novel       0.97      0.11      0.20       563
+
+    accuracy                           0.60      1246
+   macro avg       0.77      0.55      0.47      1246
+weighted avg       0.75      0.60      0.49      1246
+prompt: P10_main_point 
+               precision    recall  f1-score   support
+
+   not novel       0.70      0.93      0.80       683
+       novel       0.86      0.53      0.65       563
+
+    accuracy                           0.75      1246
+   macro avg       0.78      0.73      0.73      1246
+weighted avg       0.78      0.75      0.73      1246
+prompt: P11_label_order 
+               precision    recall  f1-score   support
+
+   not novel       0.56      1.00      0.72       683
+       novel       1.00      0.05      0.10       563
+
+    accuracy                           0.57      1246
+   macro avg       0.78      0.53      0.41      1246
+weighted avg       0.76      0.57      0.44      1246
+prompt: P12_minimal 
+               precision    recall  f1-score   support
+
+   not novel       0.63      0.95      0.76       683
+       novel       0.85      0.32      0.47       563
+
+    accuracy                           0.67      1246
+   macro avg       0.74      0.64      0.61      1246
+weighted avg       0.73      0.67      0.63      1246
+prompt: P13_fewshot_synthetic_2 
+               precision    recall  f1-score   support
+
+   not novel       0.59      1.00      0.74       683
+       novel       1.00      0.15      0.26       563
+
+    accuracy                           0.62      1246
+   macro avg       0.79      0.58      0.50      1246
+weighted avg       0.77      0.62      0.52      1246
+prompt: P14_fewshot_synthetic_4 
+               precision    recall  f1-score   support
+
+   not novel       0.62      0.98      0.76       683
+       novel       0.91      0.27      0.42       563
+
+    accuracy                           0.66      1246
+   macro avg       0.76      0.63      0.59      1246
+weighted avg       0.75      0.66      0.61      1246
+prompt: P15_fewshot_real_2 
+               precision    recall  f1-score   support
+
+   not novel       0.70      0.94      0.80       683
+       novel       0.88      0.51      0.65       563
+
+    accuracy                           0.75      1246
+   macro avg       0.79      0.73      0.73      1246
+weighted avg       0.78      0.75      0.73      1246
+prompt: P16_fewshot_real_2_signals 
+               precision    recall  f1-score   support
+
+   not novel       0.77      0.88      0.82       683
+       novel       0.83      0.68      0.74       563
+
+    accuracy                           0.79      1246
+   macro avg       0.80      0.78      0.78      1246
+weighted avg       0.79      0.79      0.79      1246
+prompt: P17_combined 
+               precision    recall  f1-score   support
+
+   not novel       0.67      0.95      0.79       683
+       novel       0.89      0.44      0.59       563
+
+    accuracy                           0.72      1246
+   macro avg       0.78      0.70      0.69      1246
+weighted avg       0.77      0.72      0.70      1246

@@ -1,0 +1,50 @@
+
+
+
+qwen3.5 4B no thinking did this super fast, temp 0:
+output_no_thinking_dev_4B.json
+              precision    recall  f1-score   support
+
+   not novel       0.77      0.78      0.78       683
+       novel       0.73      0.72      0.73       563
+
+    accuracy                           0.76      1246
+   macro avg       0.75      0.75      0.75      1246
+weighted avg       0.75      0.76      0.76      1246
+
+higher temp qwen3.5 no thinking did not do better
+
+
+thinking qwen did relativly poorly, this is with temp .6 
+(vllm-qwen) cp15@gpmoo-a1:~/CS375-News-Novelty-Classifier$ python evaluate.py llm_classifier/outputs/output_thinking_dev_4B_test2.json 
+              precision    recall  f1-score   support
+
+   not novel       0.59      0.95      0.73       683
+       novel       0.78      0.20      0.31       563
+
+    accuracy                           0.61      1246
+   macro avg       0.69      0.58      0.52      1246
+weighted avg       0.68      0.61      0.54      1246
+
+even worse with temp 0:
+(vllm-qwen) cp15@gpmoo-a1:~/CS375-News-Novelty-Classifier$ python evaluate.py llm_classifier/output_thinking_dev_4B_test3_temp0.json 
+              precision    recall  f1-score   support
+
+   not novel       0.61      0.96      0.74       683
+       novel       0.83      0.25      0.38       563
+
+    accuracy                           0.64      1246
+   macro avg       0.72      0.60      0.56      1246
+weighted avg       0.71      0.64      0.58      1246
+
+
+(vllm-qwen) cp15@gpmoo-a1:~/CS375-News-Novelty-Classifier$ python evaluate.py llm_classifier/outputs/output_no_thinking_dev_9B.json 
+              precision    recall  f1-score   support
+
+   not novel       0.60      1.00      0.75       683
+       novel       0.97      0.19      0.32       563
+
+    accuracy                           0.63      1246
+   macro avg       0.79      0.59      0.53      1246
+weighted avg       0.77      0.63      0.55      1246
+
