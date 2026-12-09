@@ -50,7 +50,7 @@ def parse_target_all(path):
     return articles, novelties, eventname
         
 
-dataset_path = Path("TAP-DLND-1.0_LREC2018_modified").parent
+dataset_path = Path("TAP-DLND-1.0_LREC2018_modified")
 dataset_objects = []
 
 for topic_folder in sorted(dataset_path.iterdir()):
@@ -107,14 +107,21 @@ for obj in dataset_objects:
 with open("dataset.json", "w", encoding = "utf-8") as out:
     json.dump(dataset_objects, out, indent=4, ensure_ascii=False)
 
-#for training data 
-with open("train_dataset.json", "w", encoding="utf-8") as out:
-    json.dump([o for o in dataset_objects if o["split"] == "train"], out, indent=4, ensure_ascii=False)
 
-#for dev
-with open("dev_dataset.json", "w", encoding="utf-8") as out:
-    json.dump([o for o in dataset_objects if o["split"] == "dev"], out, indent=4, ensure_ascii=False)
 
-#for test 
-with open("test_dataset.json", "w", encoding="utf-8") as out:
-    json.dump([o for o in dataset_objects if o["split"] == "test"], out, indent=4, ensure_ascii=False)
+
+
+
+
+
+
+
+
+
+            
+
+
+
+
+
+
