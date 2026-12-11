@@ -1,5 +1,4 @@
 import re
-from pathlib import Path
 import xml.etree.ElementTree as ET
 from transformers import AutoTokenizer, AutoModel
 from sklearn.linear_model import LogisticRegression
@@ -27,7 +26,7 @@ from tqdm import tqdm
 
 
 
-model_name = "microsoft/deberta-v3-base"
+model_name = "./deberta-v3-base-local"
 tokenizer = AutoTokenizer.from_pretrained(model_name)     #loading tokenizer; converts raw text to numbers
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -98,20 +97,20 @@ def target_embeddings(events):
 
 #AI Code 
 #caches embeddings so you don't need to wait for the run everytime 
-def load_and_encode(path): 
-    with open(path, "rb") as f:     
-        raw = f.read()
-    events = json.loads(raw) 
+def load_and_encode(split):                         # split is "train", "dev", or "test"
+    with open("dataset.json", "r", encoding="utf-8") as f:
+        events = [ev for ev in json.load(f) if ev["split"] == split]
 
-    # cache name changes if the data or the model name changes, so old embeddings aren't reused
+    # cache name changes if this split's data or the model name changes, so old embeddings aren't reused
+    raw = json.dumps(events, indent=4, ensure_ascii=False).encode("utf-8")
     key = hashlib.md5(model_name.encode() + raw).hexdigest()[:8]
-    cache_path = f"{Path(path).stem}_{key}.pt"      # ex: train_dataset_1a2b3c4d.pt
+    cache_path = f"{split}_dataset_{key}.pt"        # ex: train_dataset_1a2b3c4d.pt
 
     if os.path.exists(cache_path): 
         print("loading cached embeddings from", cache_path)
         cache = torch.load(cache_path)
     else: 
-        print("no cache found, encoding", path)
+        print("no cache found, encoding", split)
         cache = {"context": context_embeddings(events), "targets": target_embeddings(events)}
         torch.save(cache, cache_path)
         print("saved embeddings to", cache_path)
@@ -119,46 +118,47 @@ def load_and_encode(path):
     return events, cache["context"], cache["targets"]
 
 #used for both train and dev
-def build_features(path): 
-    events, context, targets = load_and_encode(path)
+def build_features(split):
+    events, context, targets = load_and_encode(split)
 
     X = []
     Y = []
 
+    #
     for ev in events: 
         event_id = ev["event_id"]
         context_vec = context[event_id]
 
         for target_vec, novelty in zip(targets[event_id], ev["novelty"]):   #loops through target_vec and novelty for X and Y
-            combined_vec = torch.cat((context_vec, target_vec))             #combining target and context vectors
+            combined_vec = torch.stack((context_vec, target_vec))             #combining target and context vectors
             X.append(combined_vec.numpy())
             Y.append(novelty)
 
     return X, Y
 
 
-#separates the predictions by event_id 
-def result(events, target_embeds, results): 
-    result = [] 
-    start = 0       # results is one long list, in the same order as the events 
+#separates the predictions by event_id
+def result(events, target_embeds, results):
+    result = []
+    start = 0       # results is one long list, in the same order as the events
 
-    for ev in events: 
+    for ev in events:
         event_id = ev["event_id"]
         end = start + len(target_embeds[event_id])      # number of targets in this event
 
         event_obj = {
-            "target_ids": [f"{event_id}TGT{i:03d}" for i in range(end - start)],     # position of the targets within the event
-            "novelty_ids" : results[start:end].tolist()  # novelty for each target
-        }  
+            "target_ids": [f"{event_id}TGT{i:03d}" for i in range(end - start)],   # ex: ACCE001TGT000, same numbering as evaluate.py
+            "novelty" : results[start:end].tolist()      # predicted novelty for each target
+        }
         result.append(event_obj)
-        start = end 
+        start = end
 
-    return result 
+    return result
 
 if __name__ == "__main__":
 
-    X_train, Y_train = build_features("train_dataset.json")
-    X_dev, Y_dev = build_features("dev_dataset.json")
+    X_train, Y_train = build_features("train")
+    X_dev, Y_dev = build_features("dev")
 
     clf = LogisticRegression(max_iter=1000)    # creates a Logistic Regression object
     clf.fit(X_train, Y_train)       # trains the model using gradient descent
@@ -183,8 +183,10 @@ if __name__ == "__main__":
     print(classification_report(Y_dev, dev_prediction))
 
     #for dev
-    dev_events, dev_context, dev_targets = load_and_encode("dev_dataset.json")     # uses the cache; dev_context is not really used
+    dev_events, dev_context, dev_targets = load_and_encode("dev")     # uses the cache; dev_context is not really used
     dev_results = result(dev_events, dev_targets, dev_prediction)
 
     with open("dev_result.json", "w", encoding="utf-8") as out:
         json.dump(dev_results, out, indent=4, ensure_ascii=False)
+
+
