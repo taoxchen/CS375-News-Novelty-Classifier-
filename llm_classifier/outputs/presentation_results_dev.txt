@@ -1,0 +1,51 @@
+prompt: P00_control 
+ report:               precision    recall  f1-score   support
+
+   not novel       0.60      1.00      0.75       683
+       novel       0.97      0.19      0.32       563
+
+    accuracy                           0.63      1246
+   macro avg       0.79      0.59      0.53      1246
+weighted avg       0.77      0.63      0.55      1246
+
+ auc: 0.8521190859467036prompt: P02_soft_rule2 
+ report:               precision    recall  f1-score   support
+
+   not novel       0.65      0.96      0.77       683
+       novel       0.89      0.36      0.51       563
+
+    accuracy                           0.69      1246
+   macro avg       0.77      0.66      0.64      1246
+weighted avg       0.76      0.69      0.66      1246
+
+ auc: 0.8593669138088414prompt: R04_real4 
+ report:               precision    recall  f1-score   support
+
+   not novel       0.68      0.95      0.79       683
+       novel       0.89      0.44      0.59       563
+
+    accuracy                           0.72      1246
+   macro avg       0.78      0.70      0.69      1246
+weighted avg       0.77      0.72      0.70      1246
+
+ auc: 0.8586426511394458prompt: P07_novel_signals 
+ report:               precision    recall  f1-score   support
+
+   not novel       0.79      0.86      0.82       683
+       novel       0.81      0.72      0.76       563
+
+    accuracy                           0.79      1246
+   macro avg       0.80      0.79      0.79      1246
+weighted avg       0.80      0.79      0.79      1246
+
+ auc: 0.8802261988042515prompt: S01_signals_expanded 
+ report:               precision    recall  f1-score   support
+
+   not novel       0.82      0.83      0.83       683
+       novel       0.79      0.78      0.79       563
+
+    accuracy                           0.81      1246
+   macro avg       0.81      0.81      0.81      1246
+weighted avg       0.81      0.81      0.81      1246
+
+ auc: 0.8212241469434036

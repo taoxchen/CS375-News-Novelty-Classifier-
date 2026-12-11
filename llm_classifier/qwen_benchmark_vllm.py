@@ -2,16 +2,19 @@ import json
 import pandas as pd
 from transformers import AutoTokenizer
 from vllm import LLM, SamplingParams
-from prompts_presentation import PROMPTS
+from cur_best_prompt import PROMPTS
 import sys
 sys.path.insert(0, "..") #ai helped fixed path issues
 from evaluate import evaluate_scores
 import math
+import time
 
 #run on better node: srun -p gpmoo-a --gres=gpu:1 --pty bash
 
 #ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
-ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+#ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+#ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-27B/snapshots/81a287ca484a5e71148f5beb7f367bb5286d70f9"
 
 def create_prompt(tokenizer, sources, target, system_prompt):
     source_in = ""
@@ -99,13 +102,15 @@ if __name__ == "__main__":
         logprobs=2
     )
     
-
+    split = "test"
     for prompt_id, system_prompt in PROMPTS.items():
-        with open("outputs/results.txt", "a") as results:
-            output = classify_split(model, tokenizer, params, "dev", "../dataset.json", system_prompt)
-            with open(f"outputs/prompt_{prompt_id}_9B.json", "w") as f:
+        with open("outputs/presentation_modelsweep_results.txt", "a") as results:
+            t0 = time.perf_counter()
+            output = classify_split(model, tokenizer, params, split, "../dataset.json", system_prompt)
+            elapsed = time.perf_counter() - t0
+            with open(f"outputs/modelsweep_{prompt_id}.json", "w") as f:
                 json.dump(output, f)
         
-            scores = evaluate_scores(f"outputs/prompt_{prompt_id}_9B.json")
-            results.write(f"prompt: {prompt_id} \n {scores}")
+            scores = evaluate_scores(f"outputs/modelsweep_{prompt_id}.json")
+            results.write(f"prompt: {prompt_id} \n {scores} \n model: {ID} \n wall time: {elapsed} \n split: {split} \n\n")
     

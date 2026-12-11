@@ -1,16 +1,3 @@
-# System prompt variants for TAP-DLND novelty classification (Qwen3.5 4B / 9B, non-thinking).
-# Each entry is a drop-in replacement for the system message. The user message stays:
-#   {"role": "user", "content": f"Sources {source_in}. Target: {target}"}
-# Output label set is always: novel / non-novel.
-#
-# Groups:
-#   P00        control (current prompt)
-#   P01-P04    threshold / bias probes (main lever for 9B being too conservative)
-#   P05-P10    zero-shot framing probes (what definition of "novel" the model responds to)
-#   P11-P12    format probes (label order, minimal prompt)
-#   P13-P16    few-shot (synthetic and real train-split examples, condensed)
-#   P17        combined candidate (best guesses stacked together)
-
 PROMPTS = {
 
     # P00 - CONTROL. Your current prompt, unchanged. Baseline: 4B ~0.76 balanced acc, 9B too conservative.

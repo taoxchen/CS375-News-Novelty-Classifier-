@@ -40,10 +40,10 @@ def evaluate_scores(preds):
 
     if "scores" in eval_df.columns:
         auc = roc_auc_score(
-            eval_df["novelty"],
-            eval_df["scores"],
+            eval_df["novelty"].astype(int),
+            eval_df["scores"].astype(float)
         )
-        return f"report: {report}\n auc: {auc}"
+        return f"report: {report}\n auc: {auc}\n\n"
 
     return f"report: {report}" 
 
