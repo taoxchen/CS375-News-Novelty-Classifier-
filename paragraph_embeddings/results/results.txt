@@ -1,8 +1,12 @@
+BEST METHOD FOR SCORING ARTICLES
+
 min: threshold 0.08 | train acc 0.650 | dev acc 0.608
 max: threshold 0.14 | train acc 0.678 | dev acc 0.681
 mean: threshold 0.11 | train acc 0.733 | dev acc 0.705
 
-best:  mean  with threshold  0.11 , accuracy  0.7325933400605449
+best:  mean  with threshold  0.11 , train accuracy  0.7325933400605449
+
+THRESHOLD CLASSIFICATION TRAIN/DEV RESULTS
 
               precision    recall  f1-score   support
 
@@ -12,3 +16,59 @@ best:  mean  with threshold  0.11 , accuracy  0.7325933400605449
     accuracy                           0.71      1246
    macro avg       0.70      0.70      0.70      1246
 weighted avg       0.70      0.71      0.70      1246
+
+THRESHOLD CLASSIFICATION TEST RESULTS
+
+              precision    recall  f1-score   support
+
+   not novel       0.79      0.75      0.77       612
+       novel       0.76      0.79      0.77       603
+
+    accuracy                           0.77      1215
+   macro avg       0.77      0.77      0.77      1215
+weighted avg       0.77      0.77      0.77      1215
+
+
+PARAMETER TESTING FOR RANDOM FOREST CLASSIFIER
+
+50 trees, depth None → dev acc 0.694
+50 trees, depth 5 → dev acc 0.73
+50 trees, depth 10 → dev acc 0.714
+100 trees, depth None → dev acc 0.697
+100 trees, depth 5 → dev acc 0.732
+100 trees, depth 10 → dev acc 0.715
+300 trees, depth None → dev acc 0.701
+300 trees, depth 5 → dev acc 0.726
+300 trees, depth 10 → dev acc 0.715
+
+Result - we pick 100 trees, depth 5
+
+RANDOM FOREST CLASSIFICATION DEV ACCURACY AND FEATURE IMPORTANCE
+
+dev accuracy:  0.7319422150882825
+max 0.23155578940307764
+min 0.16987622455098011
+mean 0.5664352101399193
+num_paragraphs 0.032132775906023
+
+RANDOM FOREST CLASSIFICATION TRAIN/DEV RESULTS
+
+report:               precision    recall  f1-score   support
+
+   not novel       0.78      0.71      0.74       683
+       novel       0.68      0.76      0.72       563
+
+    accuracy                           0.73      1246
+   macro avg       0.73      0.73      0.73      1246
+weighted avg       0.74      0.73      0.73      1246
+
+RANDOM FOREST CLASSIFICATION TEST RESULTS
+
+report:               precision    recall  f1-score   support
+
+   not novel       0.84      0.64      0.73       612
+       novel       0.71      0.88      0.78       603
+
+    accuracy                           0.76      1215
+   macro avg       0.78      0.76      0.76      1215
+weighted avg       0.78      0.76      0.76      1215

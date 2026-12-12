@@ -1,6 +1,7 @@
 ''' Melanie
-    Aggregate all of the paragraph level scores for each target to get an overall novelty score
-    Add these novelty scores to create the right output to plug into eval function
+    Aggregate all of the similarity scores for each target parargaph to get an overall novelty score
+    Tune a threshold to figure out the best one to figure out which threshold will classify something as novel
+    Want to create the right output to plug into eval function
 '''
 
 import json

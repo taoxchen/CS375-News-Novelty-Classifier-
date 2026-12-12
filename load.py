@@ -1,7 +1,9 @@
-# Melanie
+''' Melanie
+    Want to split things by events - test if articles within each event are novel
+    Use json file like we did for the RAG chatbot
+'''
 
-# want to split things by events - test if articles within each event are novel
-# use json file like we did for the RAG chatbot
+# AI used only for line 35, all other code is human-generated.
 
 import xml.etree.ElementTree as ET
 import json

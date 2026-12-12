@@ -5,3 +5,5 @@ data/
 dataset.json
 segments.json
 scores.json
+__pycache__/
+

@@ -3,6 +3,8 @@
     Then save them to later score and compare using cosine similarity (score.py)
 '''
 
+# All code is human-generated.
+
 import json
 import re
 
