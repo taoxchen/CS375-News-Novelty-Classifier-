@@ -6,18 +6,11 @@ from sklearn.feature_extraction.text import CountVectorizer
 import torch 
 import numpy 
 from collections import Counter 
-
-
 from sklearn.metrics import classification_report
-
-
 import json 
 import hashlib 
-
 import os 
-
 from tqdm import tqdm
-
 
 model_name = "./deberta-v3-base-local"
 tokenizer = AutoTokenizer.from_pretrained(model_name)     #loading tokenizer; converts raw text to numbers
@@ -26,6 +19,7 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 
 model = AutoModel.from_pretrained(model_name).to(device)             #loads pretrain model 
 
+#written by tao! 
 #embeds/encodes documents! 
 def encode_document(document, max_tokens = 512, stride = 64):    
 
@@ -56,6 +50,7 @@ def encode_document(document, max_tokens = 512, stride = 64):
     return (doc_vec / doc_vec.norm()).cpu()                     #
 
 
+#written by tao! 
 def context_embeddings(events): 
     context = {} 
 
@@ -65,6 +60,7 @@ def context_embeddings(events):
             context[event_id] = [encode_document(doc) for doc in ev["context"]]
     return context 
 
+#written by tao! 
 def target_embeddings(events): 
     targets = {
         ev["event_id"]: [encode_document(i) for i in ev["targets"]]
@@ -94,6 +90,7 @@ def load_and_encode(split):                         # split is "train", "dev", o
 
     return events, cache["context"], cache["targets"]
 
+#written by tao! 
 #used for both train and dev
 def build_features(split):
     events, context, targets = load_and_encode(split)
@@ -112,7 +109,7 @@ def build_features(split):
 
     return X, Y
 
-
+#written by tao! 
 #separates the predictions by event_id
 def result(events, target_embeds, results):
     result = []
@@ -122,15 +119,16 @@ def result(events, target_embeds, results):
         event_id = ev["event_id"]
         end = start + len(target_embeds[event_id])      # number of targets in this event
 
+        #event_obj was AI-generated
         event_obj = {
             "target_ids": [f"{event_id}TGT{i:03d}" for i in range(end - start)],   # ex: ACCE001TGT000, same numbering as evaluate.py
             "novelty" : results[start:end].tolist()      # predicted novelty for each target
         }
         result.append(event_obj)
         start = end
-
     return result
 
+#written by tao! 
 if __name__ == "__main__":
 
     X_train, Y_train = build_features("train")
