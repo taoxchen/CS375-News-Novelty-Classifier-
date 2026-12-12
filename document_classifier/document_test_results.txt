@@ -21,3 +21,24 @@ DOCUMENT 2
     accuracy                           0.53      1215
    macro avg       0.54      0.53      0.48      1215
 weighted avg       0.54      0.53      0.48      1215
+
+DOCUMENT 3
+
+              precision    recall  f1-score   support
+
+           0       0.58      0.77      0.66       612
+           1       0.65      0.44      0.52       603
+
+    accuracy                           0.60      1215
+   macro avg       0.62      0.60      0.59      1215
+weighted avg       0.62      0.60      0.59      1215
+
+TfidfVectorizer
+              precision    recall  f1-score   support
+
+           0       0.83      0.79      0.81       612
+           1       0.79      0.83      0.81       603
+
+    accuracy                           0.81      1215
+   macro avg       0.81      0.81      0.81      1215
+weighted avg       0.81      0.81      0.81      1215

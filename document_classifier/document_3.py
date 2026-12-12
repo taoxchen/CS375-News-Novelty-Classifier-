@@ -123,8 +123,6 @@ def build_features(split):
             sims = torch.tensor([f["mean"], f["max"], f["min"]])           # torch.cat needs a tensor, not a list
 
             combined_vec = combined_vec = torch.cat((
-                context_vec,
-                target_vec,
                 torch.abs(context_vec - target_vec),   # where they differ
                 context_vec * target_vec,              # where they agree
                 sims
