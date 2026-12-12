@@ -7,11 +7,13 @@ from sklearn.metrics import classification_report
 from sklearn.metrics.pairwise import cosine_similarity
 
 
+#written by tao! 
+
 def load_events(split):
     with open("dataset.json", "r", encoding="utf-8") as f:
         return [ev for ev in json.load(f) if ev["split"] == split]
 
-#only on the train dataset 
+#only on the train dataset - 
 def fit_vectorizer(events):
     texts = []
     for ev in events:
@@ -50,7 +52,6 @@ def similarity_features(context_vecs, target_vec):
         "min": float(cosine_similarity_score.min()),
     }
 
-
 #novel_term_share is AI generated 
 #share of the target's tfidf weight that sits on words that never appear in ANY source article
 #high = the target talks about lots of things the sources never mention = probably novel
@@ -64,7 +65,6 @@ def novel_term_share(context_vecs, target_vec):
         return 0.0
     new = sum(w for c, w in zip(cols, weights) if c not in seen)
     return float(new / total)
-
 
 def build_features(events, vectorizer):
     context = context_vectors(events, vectorizer)

@@ -7,7 +7,6 @@ import torch
 import numpy 
 from collections import Counter 
 
-
 from sklearn.metrics import classification_report
 
 
@@ -18,13 +17,12 @@ import os
 
 from tqdm import tqdm
 
+#written by tao! 
 
 #What is Deberta? 
 #Deberta is an encoder-only transformer model. Uses a bidirectional transformer encoder stack to build deep contextual representations of input text rather than generating text autoregressively
 
 #DeBERTa improves the BERT and RoBERTa models using disentangled attention and enhanced mask decoder. With those two improvements, DeBERTa out perform RoBERTa on a majority of NLU tasks with 80GB training data.
-
-
 
 model_name = "./deberta-v3-base-local"
 tokenizer = AutoTokenizer.from_pretrained(model_name)     #loading tokenizer; converts raw text to numbers
@@ -32,22 +30,6 @@ tokenizer = AutoTokenizer.from_pretrained(model_name)     #loading tokenizer; co
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
 model = AutoModel.from_pretrained(model_name).to(device)             #loads pretrain model 
-
-
-# then: group by event_id -> sources = role=="SRC", targets = role=="TGT"
-
-def flatten(events):
-    rows = []
-    for i in events:
-        for target, novelty in zip(i["targets"], i["novelty"]):  # adjust to wherever labels live
-            rows.append({
-                "event_id": i["event_id"],
-                "split": i["split"],
-                "target": target,
-                "context": i["context"],   # same 3 articles for every target in the event
-                "novelty": novelty,        # 1 = novel, 0 = non-novel
-            })
-    return rows
 
 #embeds/encodes documents! 
 def encode_document(document, max_tokens = 512, stride = 64):    
