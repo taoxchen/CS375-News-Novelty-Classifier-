@@ -38,18 +38,30 @@ def remove_thinking(text):
     parts = text.split("</think>")
     return parts[-1].strip().lower()
 
+
+# good enough way to see models confidence in answer I think
 def calc_prob(tokens):
-    (t0, lp0) = tokens[0]
-    (t1, lp1) = tokens[1]
-    t0 = t0.strip().lower()
-    t1 = t1.strip().lower()
-    if not (t0.startswith(("nov", "non")) and t1.startswith(("nov", "non"))):
+    (t0, l0) = tokens[0]
+    (t1, l1) = tokens[1]
+
+    a_nov = t0.strip().lower().startswith("nov")
+    b_nov = t1.strip().lower().startswith("nov")
+    a_non = t0.strip().lower().startswith("non")
+    b_non = t1.strip().lower().startswith("non") 
+
+    #edge cases 
+    if a_nov and b_nov:
+        return 1.0
+    if a_non and b_non:
         return 0.0
-    p0, p1 = math.exp(lp0), math.exp(lp1) #softmax!
-    prob_novel =  (p0 if t0.startswith("nov") else p1) / (p0 + p1)
+    if not ((a_nov or a_non) and (b_nov or b_non)):
+        return 0.0
+
+    p0 = math.exp(l0)
+    p1 = math.exp(l1)
+    prob_novel = (p0 if a_nov else p1) / (p0 + p1) #softmax!
     return prob_novel
  
-
 
 def classify_split(llm, tokenizer, params, split, dataset_path, system_prompt):
     with open(dataset_path, "r") as ds_file:
@@ -77,7 +89,6 @@ def classify_split(llm, tokenizer, params, split, dataset_path, system_prompt):
 
 
 if __name__ == "__main__":
-
     tokenizer = AutoTokenizer.from_pretrained(
         ID,
         local_files_only=True,
@@ -99,7 +110,6 @@ if __name__ == "__main__":
         logprobs=2
     )
     
-
     for prompt_id, system_prompt in PROMPTS.items():
         with open("outputs/results.txt", "a") as results:
             output = classify_split(model, tokenizer, params, "dev", "../dataset.json", system_prompt)
