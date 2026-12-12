@@ -1,0 +1,324 @@
+prompt: P00_control
+report:               precision    recall  f1-score   support
+
+   not novel       0.60      0.98      0.74       683
+       novel       0.88      0.21      0.34       563
+
+    accuracy                           0.63      1246
+   macro avg       0.74      0.59      0.54      1246
+weighted avg       0.73      0.63      0.56      1246
+
+ auc: 0.8512049806386515
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 69.5689356457442
+split: dev
+total misses: 0
+
+prompt: P02_soft_rule2
+report:               precision    recall  f1-score   support
+
+   not novel       0.65      0.96      0.78       683
+       novel       0.89      0.38      0.53       563
+
+    accuracy                           0.70      1246
+   macro avg       0.77      0.67      0.65      1246
+weighted avg       0.76      0.70      0.67      1246
+
+ auc: 0.8576206215916096
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 70.66194675769657
+split: dev
+total misses: 0
+
+prompt: R04_real4
+report:               precision    recall  f1-score   support
+
+   not novel       0.69      0.95      0.80       683
+       novel       0.88      0.47      0.62       563
+
+    accuracy                           0.73      1246
+   macro avg       0.78      0.71      0.71      1246
+weighted avg       0.77      0.73      0.71      1246
+
+ auc: 0.8752746866946317
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 69.24140365794301
+split: dev
+total misses: 0
+
+prompt: P07_novel_signals
+report:               precision    recall  f1-score   support
+
+   not novel       0.79      0.85      0.82       683
+       novel       0.80      0.73      0.77       563
+
+    accuracy                           0.80      1246
+   macro avg       0.80      0.79      0.79      1246
+weighted avg       0.80      0.80      0.80      1246
+
+ auc: 0.8830153252420494
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 69.91798502905294
+split: dev
+total misses: 0
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.83      0.82      0.82       683
+       novel       0.78      0.80      0.79       563
+
+    accuracy                           0.81      1246
+   macro avg       0.81      0.81      0.81      1246
+weighted avg       0.81      0.81      0.81      1246
+
+ auc: 0.886627536544708
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 71.119087473955
+split: dev
+total misses: 0
+
+prompt: P00_control
+report:               precision    recall  f1-score   support
+
+   not novel       0.56      0.99      0.72       612
+       novel       0.96      0.21      0.35       603
+
+    accuracy                           0.60      1215
+   macro avg       0.76      0.60      0.53      1215
+weighted avg       0.76      0.60      0.53      1215
+
+ auc: 0.9277116595670883
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 75.88216269621626
+split: test
+total misses: 0
+
+prompt: P02_soft_rule2
+report:               precision    recall  f1-score   support
+
+   not novel       0.65      0.98      0.78       612
+       novel       0.96      0.47      0.63       603
+
+    accuracy                           0.73      1215
+   macro avg       0.81      0.73      0.71      1215
+weighted avg       0.80      0.73      0.71      1215
+
+ auc: 0.9233570708548758
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 76.75671865371987
+split: test
+total misses: 0
+
+prompt: R04_real4
+report:               precision    recall  f1-score   support
+
+   not novel       0.70      0.94      0.80       612
+       novel       0.90      0.59      0.71       603
+
+    accuracy                           0.76      1215
+   macro avg       0.80      0.76      0.76      1215
+weighted avg       0.80      0.76      0.76      1215
+
+ auc: 0.9085766700267724
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 75.89268858311698
+split: test
+total misses: 0
+
+prompt: P07_novel_signals
+report:               precision    recall  f1-score   support
+
+   not novel       0.81      0.84      0.83       612
+       novel       0.83      0.80      0.82       603
+
+    accuracy                           0.82      1215
+   macro avg       0.82      0.82      0.82      1215
+weighted avg       0.82      0.82      0.82      1215
+
+ auc: 0.8827025005690501
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 76.35695500206202
+split: test
+total misses: 0
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.83      0.83      0.83       612
+       novel       0.83      0.83      0.83       603
+
+    accuracy                           0.83      1215
+   macro avg       0.83      0.83      0.83      1215
+weighted avg       0.83      0.83      0.83      1215
+
+ auc: 0.8971699238014719
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 77.603042579256
+split: test
+total misses: 0
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.51      0.07      0.12       683
+       novel       0.45      0.92      0.60       563
+
+    accuracy                           0.45      1246
+   macro avg       0.48      0.49      0.36      1246
+weighted avg       0.48      0.45      0.34      1246
+
+ auc: 0.39260367878625535
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+wall time: 9.040314271114767
+split: dev
+total misses: 0
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.16      0.03      0.05       612
+       novel       0.46      0.83      0.59       603
+
+    accuracy                           0.43      1215
+   macro avg       0.31      0.43      0.32      1215
+weighted avg       0.31      0.43      0.32      1215
+
+ auc: 0.2928508329810642
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+wall time: 10.762777565978467
+split: test
+total misses: 1
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.99      0.22      0.36       683
+       novel       0.51      1.00      0.68       563
+
+    accuracy                           0.57      1246
+   macro avg       0.75      0.61      0.52      1246
+weighted avg       0.78      0.57      0.51      1246
+
+ auc: 0.8846692967240443
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+wall time: 42.67079238919541
+split: dev
+total misses: 20
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.95      0.13      0.23       612
+       novel       0.53      0.99      0.69       603
+
+    accuracy                           0.56      1215
+   macro avg       0.74      0.56      0.46      1215
+weighted avg       0.74      0.56      0.46      1215
+
+ auc: 0.8622410821708453
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+wall time: 46.48191688908264
+split: test
+total misses: 12
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.83      0.82      0.82       683
+       novel       0.78      0.80      0.79       563
+
+    accuracy                           0.81      1246
+   macro avg       0.81      0.81      0.81      1246
+weighted avg       0.81      0.81      0.81      1246
+
+ auc: 0.886627536544708
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 70.80412990227342
+split: dev
+total misses: 0
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.83      0.83      0.83       612
+       novel       0.83      0.83      0.83       603
+
+    accuracy                           0.83      1215
+   macro avg       0.83      0.83      0.83      1215
+weighted avg       0.83      0.83      0.83      1215
+
+ auc: 0.8971699238014719
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a
+wall time: 77.37337624188513
+split: test
+total misses: 0
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.89      0.69      0.78       683
+       novel       0.71      0.90      0.79       563
+
+    accuracy                           0.79      1246
+   macro avg       0.80      0.80      0.79      1246
+weighted avg       0.81      0.79      0.79      1246
+
+ auc: 0.904579368526171
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-27B/snapshots/81a287ca484a5e71148f5beb7f367bb5286d70f9
+wall time: 283.23748264089227
+split: dev
+total misses: 0
+
+prompt: S01_signals_expanded
+report:               precision    recall  f1-score   support
+
+   not novel       0.90      0.78      0.83       612
+       novel       0.80      0.92      0.85       603
+
+    accuracy                           0.85      1215
+   macro avg       0.85      0.85      0.84      1215
+weighted avg       0.85      0.85      0.84      1215
+
+ auc: 0.9118636122221138
+
+
+model: /shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-27B/snapshots/81a287ca484a5e71148f5beb7f367bb5286d70f9
+wall time: 300.1116700931452
+split: test
+total misses: 0
+
