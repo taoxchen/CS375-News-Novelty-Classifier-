@@ -11,10 +11,6 @@ import time
 
 #run on better node: srun -p gpmoo-a --gres=gpu:1 --pty bash
 
-#ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
-#ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a"
-#ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
-ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-27B/snapshots/81a287ca484a5e71148f5beb7f367bb5286d70f9"
 
 def create_prompt(tokenizer, sources, target, system_prompt):
     source_in = ""
@@ -42,28 +38,12 @@ def remove_thinking(text):
     return parts[-1].strip().lower()
 
 
-# good enough way to see models confidence in answer I think
 def calc_prob(tokens):
-    (t0, l0) = tokens[0]
-    (t1, l1) = tokens[1]
-
-    a_nov = t0.strip().lower().startswith("nov")
-    b_nov = t1.strip().lower().startswith("nov")
-    a_non = t0.strip().lower().startswith("non")
-    b_non = t1.strip().lower().startswith("non") 
-
-    #edge cases 
-    if a_nov and b_nov:
-        return 1.0
-    if a_non and b_non:
-        return 0.0
-    if not ((a_nov or a_non) and (b_nov or b_non)):
-        return 0.0
-
-    p0 = math.exp(l0)
-    p1 = math.exp(l1)
-    prob_novel = (p0 if a_nov else p1) / (p0 + p1) #softmax!
-    return prob_novel
+    nov = sum(math.exp(lp) for t, lp in tokens if t.strip().lower().startswith("nov"))
+    non = sum(math.exp(lp) for t, lp in tokens if t.strip().lower().startswith("non"))
+    if nov + non == 0:
+        return 0.5  
+    return nov / (nov + non)
  
 
 def classify_split(llm, tokenizer, params, split, dataset_path, system_prompt):
@@ -85,13 +65,14 @@ def classify_split(llm, tokenizer, params, split, dataset_path, system_prompt):
 
     outputs = llm.generate(prompts, params)
     novelty = [out.outputs[0].text for out in outputs]
-    top2 = [[(lp.decoded_token, lp.logprob)for lp in out.outputs[0].logprobs[0].values()] for out in outputs]
-    scores  = [calc_prob(x) for x in top2]
-    mapped = [1 if remove_thinking(s) == "novel" else 0 for s in novelty]
-    return {"target_ids": target_ids, "novelty": mapped, "top2" : top2, "scores": scores}
+    top10 = [[(lp.decoded_token, lp.logprob)for lp in out.outputs[0].logprobs[0].values()] for out in outputs]
+    scores  = [calc_prob(x) for x in top10]
+    mapped = [1 if s > .5 else 0 for s in scores] #this is where I set the threshold, .5 mimics the models temp 0 selection, I take into the prob mass of capitlized and not tokens
+    return {"target_ids": target_ids, "novelty": mapped, "top10" : top10, "scores": scores}
 
 
-if __name__ == "__main__":
+
+def run(ID, split, prompts):
     tokenizer = AutoTokenizer.from_pretrained(
         ID,
         local_files_only=True,
@@ -109,20 +90,26 @@ if __name__ == "__main__":
 
     params = SamplingParams(
         temperature=0, 
-        max_tokens=10, 
-        logprobs=2
+        max_tokens=1, 
+        logprobs=10
     )
     
-    split = "test"
-    
-    for prompt_id, system_prompt in PROMPTS.items():
-        with open("outputs/presentation_modelsweep_results.txt", "a") as results:
+    for prompt_id, system_prompt in prompts.items():
+        with open("outputs/final_fixed_sweep.txt", "a") as results:
             t0 = time.perf_counter()
             output = classify_split(model, tokenizer, params, split, "../dataset.json", system_prompt)
             elapsed = time.perf_counter() - t0
-            with open(f"outputs/modelsweep_{prompt_id}.json", "w") as f:
+            file_name = f"modelsweep_{prompt_id}_{ID.split("/")[6]}_{split}"
+            with open(f"outputs/{file_name}.json", "w") as f:
                 json.dump(output, f)
         
-            scores = evaluate_scores(f"outputs/modelsweep_{prompt_id}.json")
-            results.write(f"prompt: {prompt_id} \n {scores} \n model: {ID} \n wall time: {elapsed} \n split: {split} \n\n")
-    
+            scores = evaluate_scores(f"outputs/{file_name}.json")
+            total_misses = sum(1 for s in output["scores"] if s == 0.5)
+            results.write(f"prompt: {prompt_id}\n{scores}\nmodel: {ID}\nwall time: {elapsed}\nsplit: {split}\ntotal misses: {total_misses}\n\n")
+
+if __name__ == "__main__":
+    #ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    #ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    #ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    ID = "/shared/cp15/.cache/huggingface/hub/models--Qwen--Qwen3.5-27B/snapshots/81a287ca484a5e71148f5beb7f367bb5286d70f9"
+    run(ID, "dev", PROMPTS)
