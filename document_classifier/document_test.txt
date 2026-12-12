@@ -1,0 +1,23 @@
+DOCUMENT 1 
+ 
+              precision    recall  f1-score   support
+ 
+   not novel       0.57      0.79      0.66       612
+       novel       0.65      0.38      0.48       603
+ 
+    accuracy                           0.59      1215
+   macro avg       0.61      0.59      0.57      1215
+weighted avg       0.61      0.59      0.57      1215
+ 
+
+
+DOCUMENT 2 
+
+              precision    recall  f1-score   support
+ 
+   not novel       0.52      0.84      0.64       612
+       novel       0.57      0.21      0.31       603
+ 
+    accuracy                           0.53      1215
+   macro avg       0.54      0.53      0.48      1215
+weighted avg       0.54      0.53      0.48      1215

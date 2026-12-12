@@ -1,31 +1,3 @@
-# Batch 2 system prompt variants for TAP-DLND novelty classification (Qwen3.5 4B / 9B, non-thinking).
-# User message unchanged:  {"role": "user", "content": f"Sources {source_in}. Target: {target}"}
-#
-# Batch 1 takeaways this batch builds on:
-#   - 9B: only concrete "signs of novelty" lists (P07 .79, P16 .78) and real examples (P15 .73) moved it.
-#     Abstract threshold wording (P01-P04, P08, P12) barely moved it.
-#   - 4B: few-shot examples were best (P13/P14 .795, P15 .785). The signals list made it over-call
-#     novel (P07 novel recall .98, non-novel recall .49).
-#   - Order mattered a lot (P11 flipped 4B toward novel and 9B toward non-novel), so a few prompts here
-#     are diagnostics that isolate order vs content.
-#
-# Groups:
-#   R01-R02  9B track: push P07 a bit further toward novel
-#   R03-R05  real 4-shot and signals, with ablations (main candidates for one prompt that works on both)
-#   R06-R07  4B track: signals with a guard against over-calling novel
-#   R08-R09  4B track: few-shot built on its best zero-shot framings
-#   R10-R11  diagnostics: does P07 work because of its content or its ordering?
-#   R12-R14  new framings
-
-# ---------------------------------------------------------------------------------------------------
-# Shared real train-split examples (condensed). Gold labels from dataset.json, no dev events used.
-#   ACCE003 Etah bus crash, non-novel: same facts retold.
-#   ACCE007 Kyrgyz plane crash, novel: heavy overlap, but the death toll is updated (15-16 -> 32).
-#   PLTE042 Pakistan arrests Indian fishermen, non-novel: retelling with a minor extra detail.
-#   PLTE042 same event, novel: next step (court sends them to jail) with a full recap of the arrest.
-# The PLTE042 pair is the most informative: same event, both targets recap the arrest, and the
-# label depends only on whether a new development is reported.
-# ---------------------------------------------------------------------------------------------------
 REAL_4 = """Example 1 sources: At least 13 people, including 12 schoolchildren, were killed when a school bus collided head-on with a truck in Etah, Uttar Pradesh; 15 children were injured. Fifteen children were killed and 25 injured when their bus crashed into a speeding truck in Etah; PM Modi expressed grief. At least 15 children died and 30 were injured; police said the truck was speeding in dense fog.
             Example 1 target: Police say at least 15 young children were killed after a school bus collided with a truck in Etah, Uttar Pradesh. Forty other children were injured Thursday morning when the speeding truck hit the bus head-on. Low visibility from dense fog was a factor.
             Label: non-novel

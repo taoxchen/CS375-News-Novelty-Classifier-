@@ -1,23 +1,3 @@
-# Batch 3 system prompt variants: 9B only (Qwen3.5-9B, non-thinking).
-# User message unchanged (with the "Source N:" separators now used in qwen_benchmark_vllm.py).
-#
-# Base for every prompt here is R01 (signals list + "main news"), 9B dev balanced acc .794, predicted novel 40% (gold 45%).
-# What batch 2 showed on 9B:
-#   - The signals list drives the gains. Swapping its order (R11) cost only ~3 points, so it's the content, not the order.
-#   - The original TAP-DLND rules actively hold it back: P00 rules + signals (R10) = .67 vs signals alone = .79.
-#   - Real examples add nothing over the signals (R03 .783), and the "minor detail" guard costs it (R06 .768, R05 .744).
-#   - Every prompt still under-predicts novel (at most 40% predicted vs 45% gold).
-# R01 error analysis on dev:
-#   - GOVT: novel recall .37. Misses government clarifications/denials, statements from affected groups, follow-on policy steps.
-#   - NATURE: 54 false positives (non-novel recall .68). Same-day flood/storm reports from more districts get called novel.
-#   - ACCIDENT/TERROR: non-novel recall .99 but novel recall ~.68, so still conservative there.
-#
-# Groups:
-#   S01-S03  targeted fixes for the error patterns above
-#   S04-S06  threshold / calibration (closing the 40% -> 45% gap)
-#   S07-S08  preamble ablations
-#   S09      combined candidate
-
 PROMPTS = {
 
     # S01 - EXPANDED SIGNALS (GOVT/POLITICS). R01 with the signals list extended by the kinds of novelty 9B misses in GOVT:

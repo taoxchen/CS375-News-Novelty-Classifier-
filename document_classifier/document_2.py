@@ -203,6 +203,19 @@ if __name__ == "__main__":
         json.dump(dev_results, out, indent=4, ensure_ascii=False)
 
 
+    print("---TESTING LOGISTIC REGRESSION ON TEST---")
+    X_test, Y_test = build_features("test")
+
+    test_prediction = clf.predict(X_test)
+    print("test accuracy:", clf.score(X_test, Y_test))
+    print(classification_report(Y_test, test_prediction, zero_division=0))
+
+    test_events, _, test_targets = load_and_encode("test")     # uses the cache
+    test_results = result(test_events, test_targets, test_prediction)
+
+    with open("test_result2.json", "w", encoding="utf-8") as out:
+        json.dump(test_results, out, indent=4, ensure_ascii=False)
+
     #testing TfidfVectorizer
     print("---TESTING TfidfVectorizer---")
     
