@@ -8,11 +8,11 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 
 #written by tao! 
-
 def load_events(split):
     with open("dataset.json", "r", encoding="utf-8") as f:
         return [ev for ev in json.load(f) if ev["split"] == split]
 
+#written by tao! 
 #only on the train dataset - 
 def fit_vectorizer(events):
     texts = []
@@ -24,6 +24,7 @@ def fit_vectorizer(events):
     vectorizer.fit(texts)           #learns the vocabulary and feature mapping from your training text data! 
     return vectorizer
 
+#written by tao! 
 #one tfidf vector per source article and one per target 
 def context_vectors(events, vectorizer):
     context = {}
@@ -34,6 +35,7 @@ def context_vectors(events, vectorizer):
             context[event_id] = vectorizer.transform(ev["context"])   #vectorizer.transforms converts text to a matrix
     return context
 
+#written by tao! 
 def target_vectors(events, vectorizer):
     targets = {}
 
@@ -42,7 +44,7 @@ def target_vectors(events, vectorizer):
         targets[event_id] = vectorizer.transform(ev["targets"])      
     return targets
 
-
+#written by tao! 
 def similarity_features(context_vecs, target_vec):
     cosine_similarity_score = cosine_similarity(context_vecs, target_vec).ravel()   # one score per source article
 
@@ -66,6 +68,7 @@ def novel_term_share(context_vecs, target_vec):
     new = sum(w for c, w in zip(cols, weights) if c not in seen)
     return float(new / total)
 
+#written by tao! 
 def build_features(events, vectorizer):
     context = context_vectors(events, vectorizer)
     targets = target_vectors(events, vectorizer)
@@ -84,6 +87,7 @@ def build_features(events, vectorizer):
 
     return X, Y
 
+#written by tao! 
 def result(events, results):
     result = []
     start = 0      
@@ -92,8 +96,9 @@ def result(events, results):
         event_id = ev["event_id"]
         end = start + len(ev["targets"])      # number of targets in this event
 
+        #event_obj was AI-generated
         event_obj = {
-            "target_ids": [f"{event_id}TGT{i:03d}" for i in range(end - start)],   # ex: ACCE001TGT000, same numbering as evaluate.py
+            "target_ids": [f"{event_id}TGT{i:03d}" for i in range(end - start)],   
             "novelty": results[start:end].tolist()      # predicted novelty for each target
         }
         result.append(event_obj)
@@ -102,6 +107,7 @@ def result(events, results):
     return result
 
 
+#written by tao! 
 if __name__ == "__main__":
 
     train_events = load_events("train")
