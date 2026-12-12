@@ -19,13 +19,6 @@ import os
 
 from tqdm import tqdm
 
-#written by tao! 
-
-#What is Deberta? 
-#Deberta is an encoder-only transformer model. Uses a bidirectional transformer encoder stack to build deep contextual representations of input text rather than generating text autoregressively
-
-#DeBERTa improves the BERT and RoBERTa models using disentangled attention and enhanced mask decoder. With those two improvements, DeBERTa out perform RoBERTa on a majority of NLU tasks with 80GB training data.
-
 model_name = "./deberta-v3-base-local"
 tokenizer = AutoTokenizer.from_pretrained(model_name)     #loading tokenizer; converts raw text to numbers
 
@@ -146,9 +139,8 @@ def result(events, target_embeds, results):
         end = start + len(target_embeds[event_id])      # number of targets in this event
 
         event_obj = {
-            "event_id" : event_id,
-            "target_ids": list(range(end - start)),     # position of the targets within the event
-            "novelty_ids" : results[start:end].tolist()  # novelty for each target
+            "target_ids": [f"{event_id}TGT{i:03d}" for i in range(end - start)],   # ex: ACCE001TGT000, same numbering as evaluate.py
+            "novelty" : results[start:end].tolist()      # predicted novelty for each target
         }
         result.append(event_obj)
         start = end
@@ -175,7 +167,7 @@ if __name__ == "__main__":
     for label, n in count.items():
         p[label] = n / total    
 
-    print("---TESTING LOGISTIC REGRESSION---")
+    print("---TESTING LOGISTIC REGRESSION ON DEV---")
     print(p)
     print(dev_prediction) 
     print("dev accuracy:", dev_accuracy)
@@ -195,43 +187,10 @@ if __name__ == "__main__":
     print("test accuracy:", clf.score(X_test, Y_test))
     print(classification_report(Y_test, test_prediction, zero_division=0))
 
-    test_events, _, test_targets = load_and_encode("test")     # uses the cache
+    test_events, test_context, test_targets = load_and_encode("test")     # uses the cache
     test_results = result(test_events, test_targets, test_prediction)
 
     with open("test_result2.json", "w", encoding="utf-8") as out:
         json.dump(test_results, out, indent=4, ensure_ascii=False)
 
-    #testing TfidfVectorizer
-    print("---TESTING TfidfVectorizer---")
-    
-    with open("dataset.json", "r", encoding="utf-8") as out:
-        data = [ev for ev in json.load(out) if ev["split"] == "dev"]
-
-    thresholds = [0.1, 0.2, 0.25, 0.3, 0.4, 0.5]
-    collection_p = []                           # share of targets called novel, one per threshold
-
-    for threshold in thresholds: 
-        test_novelty = []                       # start fresh for each threshold
-        true_novelty = [] 
-
-        for ev in data: 
-            test_context = " ".join(ev["context"])      # TF-IDF needs one string, so join the source articles
-
-            for target, novelty in zip(ev["targets"], ev["novelty"]): 
-                tfidf = TfidfVectorizer(stop_words="english").fit_transform([test_context, target])
-                similarity = cosine_similarity(tfidf[0], tfidf[1])[0][0]                # 0 to 1
-
-                if similarity > threshold: 
-                    test_novelty.append(0)      #is not novel
-                else: 
-                    test_novelty.append(1)      #is novel! 
-                true_novelty.append(novelty)
-
-        test_p = Counter(test_novelty)[1] / len(test_novelty)
-        collection_p.append(test_p)
-        print("threshold:", threshold, "share novel:", test_p)
-        print(classification_report(true_novelty, test_novelty, zero_division=0))
-
-    best_p = max(collection_p)
-    best_threshold = thresholds[collection_p.index(best_p)]
-    print("highest share novel:", best_p, "at threshold:", best_threshold)
+   

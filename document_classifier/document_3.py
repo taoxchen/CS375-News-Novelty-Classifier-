@@ -7,6 +7,7 @@ import torch
 import numpy 
 from collections import Counter 
 
+
 from sklearn.metrics import classification_report
 
 
@@ -16,13 +17,6 @@ import hashlib
 import os 
 
 from tqdm import tqdm
-
-#written by tao! 
-
-#What is Deberta? 
-#Deberta is an encoder-only transformer model. Uses a bidirectional transformer encoder stack to build deep contextual representations of input text rather than generating text autoregressively
-
-#DeBERTa improves the BERT and RoBERTa models using disentangled attention and enhanced mask decoder. With those two improvements, DeBERTa out perform RoBERTa on a majority of NLU tasks with 80GB training data.
 
 model_name = "./deberta-v3-base-local"
 tokenizer = AutoTokenizer.from_pretrained(model_name)     #loading tokenizer; converts raw text to numbers
@@ -67,8 +61,8 @@ def context_embeddings(events):
     for ev in events: 
         event_id = ev["event_id"]
         if event_id not in context:
-            context[event_id] = encode_document(ev["context"])
-    return context 
+            context[event_id] = torch.stack([encode_document(doc) for doc in ev["context"]])   # (num_articles, 768), one per source article
+    return context
 
 def target_embeddings(events): 
     targets = {
@@ -85,7 +79,7 @@ def load_and_encode(split):                         # split is "train", "dev", o
 
     # cache name changes if this split's data or the model name changes, so old embeddings aren't reused
     raw = json.dumps(events, indent=4, ensure_ascii=False).encode("utf-8")
-    key = hashlib.md5(model_name.encode() + raw).hexdigest()[:8]
+    key = hashlib.md5(b"v2-per-article-context" + model_name.encode() + raw).hexdigest()[:8]
     cache_path = f"{split}_dataset_{key}.pt"        # ex: train_dataset_1a2b3c4d.pt
 
     if os.path.exists(cache_path): 
@@ -99,6 +93,18 @@ def load_and_encode(split):                         # split is "train", "dev", o
 
     return events, cache["context"], cache["targets"]
 
+
+def similarity_features(context_vec, target_vec): 
+    cosine_similarity_score = [] 
+    for i in context_vec: 
+        cosine_similarity_score.append(float(i @ target_vec))
+
+    return {
+        "mean": sum(cosine_similarity_score) / len(cosine_similarity_score),
+        "max": max(cosine_similarity_score),
+        "min": min(cosine_similarity_score),
+    }
+
 #used for both train and dev
 def build_features(split):
     events, context, targets = load_and_encode(split)
@@ -109,10 +115,20 @@ def build_features(split):
     #
     for ev in events: 
         event_id = ev["event_id"]
-        context_vec = context[event_id]
+        context_articles = context[event_id]
+        context_vec = context_articles.mean(dim=0)
 
         for target_vec, novelty in zip(targets[event_id], ev["novelty"]):   #loops through target_vec and novelty for X and Y
-            combined_vec = torch.stack((context_vec, target_vec))             #combining target and context vectors
+            f = similarity_features(context_articles, target_vec)
+            sims = torch.tensor([f["mean"], f["max"], f["min"]])           # torch.cat needs a tensor, not a list
+
+            combined_vec = combined_vec = torch.cat((
+                context_vec,
+                target_vec,
+                torch.abs(context_vec - target_vec),   # where they differ
+                context_vec * target_vec,              # where they agree
+                sims
+            ), dim=-1)
             X.append(combined_vec.numpy())
             Y.append(novelty)
 
@@ -168,7 +184,18 @@ if __name__ == "__main__":
     dev_events, dev_context, dev_targets = load_and_encode("dev")     # uses the cache; dev_context is not really used
     dev_results = result(dev_events, dev_targets, dev_prediction)
 
-    with open("dev_result.json", "w", encoding="utf-8") as out:
+    with open("dev_result3.json", "w", encoding="utf-8") as out:
         json.dump(dev_results, out, indent=4, ensure_ascii=False)
 
 
+    X_test, Y_test = build_features("test")
+
+    test_prediction = clf.predict(X_test)
+    print("test accuracy:", clf.score(X_test, Y_test))
+    print(classification_report(Y_test, test_prediction, zero_division=0))
+
+    test_events, test_context, test_targets = load_and_encode("test")     # uses the cache
+    test_results = result(test_events, test_targets, test_prediction)
+
+    with open("test_result3.json", "w", encoding="utf-8") as out:
+        json.dump(test_results, out, indent=4, ensure_ascii=False)

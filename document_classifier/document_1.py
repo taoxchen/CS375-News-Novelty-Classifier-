@@ -18,14 +18,6 @@ import os
 
 from tqdm import tqdm
 
-#written by tao! 
-
-#What is Deberta? 
-#Deberta is an encoder-only transformer model. Uses a bidirectional transformer encoder stack to build deep contextual representations of input text rather than generating text autoregressively
-
-#DeBERTa improves the BERT and RoBERTa models using disentangled attention and enhanced mask decoder. With those two improvements, DeBERTa out perform RoBERTa on a majority of NLU tasks with 80GB training data.
-
-
 
 model_name = "./deberta-v3-base-local"
 tokenizer = AutoTokenizer.from_pretrained(model_name)     #loading tokenizer; converts raw text to numbers
@@ -33,7 +25,6 @@ tokenizer = AutoTokenizer.from_pretrained(model_name)     #loading tokenizer; co
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
 model = AutoModel.from_pretrained(model_name).to(device)             #loads pretrain model 
-
 
 #embeds/encodes documents! 
 def encode_document(document, max_tokens = 512, stride = 64):    
@@ -71,7 +62,7 @@ def context_embeddings(events):
     for ev in events: 
         event_id = ev["event_id"]
         if event_id not in context:
-            context[event_id] = encode_document(ev["context"])
+            context[event_id] = [encode_document(doc) for doc in ev["context"]]
     return context 
 
 def target_embeddings(events): 
@@ -113,8 +104,7 @@ def build_features(split):
     #
     for ev in events: 
         event_id = ev["event_id"]
-        context_vec = context[event_id]
-
+        context_vec = torch.stack(context[event_id]).mean(dim=0)
         for target_vec, novelty in zip(targets[event_id], ev["novelty"]):   #loops through target_vec and novelty for X and Y
             combined_vec = torch.cat((context_vec, target_vec))             #combining target and context vectors
             X.append(combined_vec.numpy())
@@ -123,24 +113,23 @@ def build_features(split):
     return X, Y
 
 
-#separates the predictions by event_id 
-def result(events, target_embeds, results): 
-    result = [] 
-    start = 0       # results is one long list, in the same order as the events 
+#separates the predictions by event_id
+def result(events, target_embeds, results):
+    result = []
+    start = 0       # results is one long list, in the same order as the events
 
-    for ev in events: 
+    for ev in events:
         event_id = ev["event_id"]
         end = start + len(target_embeds[event_id])      # number of targets in this event
 
         event_obj = {
-            "event_id" : event_id, 
-            "target_ids": list(range(end - start)),     # position of the targets within the event
-            "novelty_ids" : results[start:end].tolist()  # novelty for each target
-        }  
+            "target_ids": [f"{event_id}TGT{i:03d}" for i in range(end - start)],   # ex: ACCE001TGT000, same numbering as evaluate.py
+            "novelty" : results[start:end].tolist()      # predicted novelty for each target
+        }
         result.append(event_obj)
-        start = end 
+        start = end
 
-    return result 
+    return result
 
 if __name__ == "__main__":
 
@@ -161,6 +150,9 @@ if __name__ == "__main__":
     p = {}
     for label, n in count.items():
         p[label] = n / total    
+
+    print("---TESTING LOGISTIC REGRESSION ON DEV---")
+
     print(p)
     #shows all the 0s and 1s 
     print(Counter(dev_prediction.tolist()))
@@ -175,3 +167,17 @@ if __name__ == "__main__":
 
     with open("dev_result.json", "w", encoding="utf-8") as out:
         json.dump(dev_results, out, indent=4, ensure_ascii=False)
+
+    print("---TESTING LOGISTIC REGRESSION ON TEST---")
+
+    X_test, Y_test = build_features("test")
+
+    test_prediction = clf.predict(X_test)
+    print("test accuracy:", clf.score(X_test, Y_test))
+    print(classification_report(Y_test, test_prediction, zero_division=0))
+
+    test_events, test_context, test_targets = load_and_encode("test")     # uses the cache
+    test_results = result(test_events, test_targets, test_prediction)
+
+    with open("test_result.json", "w", encoding="utf-8") as out:
+        json.dump(test_results, out, indent=4, ensure_ascii=False)
