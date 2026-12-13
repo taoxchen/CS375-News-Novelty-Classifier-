@@ -6,6 +6,8 @@
     Add score objects to list to output
 '''
 
+# All code is human-generated.
+
 import json 
 from embed import embed_sentence
 from embed import cosine_similarity

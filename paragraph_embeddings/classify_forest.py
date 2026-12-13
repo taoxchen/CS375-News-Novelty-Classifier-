@@ -4,7 +4,7 @@
     Want to create the right output to plug into eval function
 '''
 
-# AI was used only for lines 53-58, to generate a loop to test the best parameters to use for the forest classifier
+# AI was used only for lines 53-58. Human generated for all other code.
 
 import json
 import numpy as np

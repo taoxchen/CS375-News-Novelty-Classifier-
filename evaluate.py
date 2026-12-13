@@ -4,8 +4,6 @@ import pandas as pd
 import sys
 from sklearn.metrics import classification_report, roc_auc_score
 
-
-
 #chris 
 #prints out basic stats for given prediction 
 def evaluate_scores(preds):
@@ -21,7 +19,7 @@ def evaluate_scores(preds):
     df = df.explode(["target_ids", "novelty"], ignore_index=True).rename(columns={"novelty":"preds"})
 
     #load in tap dataset ground truth
-    with open("/shared/cp15/CS375-News-Novelty-Classifier/dataset.json", "r") as ds_file:
+    with open("dataset.json", "r") as ds_file:
         dataset = json.load(ds_file)
 
     df2 = pd.DataFrame(dataset).drop(columns={"topic", "title", "context", "targets"})

@@ -4,6 +4,8 @@
     Want to create the right output to plug into eval function
 '''
 
+# AI used only for line 69, string formatting. All other code is human-generated.
+
 import json
 import numpy as np
 
